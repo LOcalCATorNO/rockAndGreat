@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1011">
+<link rel="icon" href="/mark.svg">
+<title>Обход № 0</title>
+<meta name="description" content="Одиночный браузерный хоррор о ночной смене на ретрансляторе.">
+</head>
+<body>
+<main id="game" class="frame" aria-label="Обход № 0">
+  <canvas id="world" aria-label="Изображение с поста и камер"></canvas>
+  <div id="grain" aria-hidden="true"></div>
+  <div id="wipe" aria-hidden="true"></div>
+  <header id="hud" hidden>
+    <div class="feed"><span class="led"></span><span id="feedname">ПОСТ</span><small id="feedzone">РЕТРАНСЛЯТОР Р–04</small></div>
+    <div class="metrics">
+      <div><small>ПИТАНИЕ</small><span><b id="power">100</b>%</span><div class="meter"><i id="level"></i></div></div>
+      <div><small>ДО КОНЦА</small><b id="clock">--:--</b></div>
+      <div><small>ОТМЕТКИ</small><b id="quota">0/4</b></div>
+    </div>
+    <div class="headerButtons"><button id="mute" class="icon" aria-label="Выключить звук" title="Звук (M)">◖))</button><button id="pause" class="icon" aria-label="Пауза" title="Пауза (Esc)">Ⅱ</button></div>
+  </header>
+  <div id="feedback" aria-live="polite" hidden>
+    <div id="danger" hidden><span>ПОДХОД К ПОСТУ</span><i></i></div>
+    <div id="notice"></div>
+  </div>
+  <footer id="controls" hidden aria-label="Управление постом">
+    <div class="rail" aria-label="Камеры">
+      <button class="key" data-view="0" aria-pressed="true"><kbd>0</kbd><span>Пост</span></button>
+      <button class="key" data-view="1" aria-pressed="false"><kbd>1</kbd><span>Галерея</span></button>
+      <button class="key" data-view="2" aria-pressed="false"><kbd>2</kbd><span>Щитовая</span></button>
+      <button class="key" data-view="3" aria-pressed="false"><kbd>3</kbd><span>Насосная</span></button>
+    </div>
+    <div class="rail actions">
+      <button id="report" class="key"><kbd>F</kbd><span>Отметить сбой</span></button>
+      <button id="shutter" class="key" aria-pressed="false"><kbd>␣</kbd><span>Заслонка</span></button>
+    </div>
+  </footer>
+  <section id="splash" class="overlay">
+    <div class="page">
+      <div class="id">Р–04 &nbsp;/&nbsp; СМЕНА 00</div>
+      <h1>Обход<br><span>№ 0</span></h1>
+      <p class="lede">На каждой камере под лампой стоит релейный блок. Отметь, если он сдвинулся, пропал или погас свет. Три удара в дверь? Назад на пост, закрывай заслонку.</p>
+      <button id="start" class="launch" disabled>Загрузка смены…</button>
+      <p class="quiet">Со звуком слышно, когда робот подходит. Есть резкие звуки.</p>
+      <a class="source" href="./ASSETS.md" target="_blank" rel="noopener">Авторы ассетов</a>
+    </div>
+  </section>
+  <section id="result" class="overlay" hidden>
+    <div class="page result">
+      <div id="resultlabel" class="id">Р–04 &nbsp;/&nbsp; ОТЧЁТ</div>
+      <h2 id="resulttitle"></h2>
+      <p id="resultdetail" class="lede"></p>
+      <div class="resultactions"><button id="retry" class="launch">Новая смена</button><button id="home" class="ghost">В начало</button></div>
+    </div>
+  </section>
+</main>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
